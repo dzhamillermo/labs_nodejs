@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
@@ -9,6 +11,7 @@ const { sequelize } = require('./src/models');
 const productRoutes = require('./src/routes/productRoutes');
 const categoryRoutes = require('./src/routes/categoryRoutes');
 const uploadRoutes = require('./src/routes/uploadRoutes');
+const authRoutes = require('./src/routes/authRoutes');
 
 app.use(express.json());
 
@@ -21,6 +24,8 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.get('/', (req, res) => {
   res.send('Сервер запущен. /api/products /api/categories /api/upload /static');
 });
+
+app.use('/api/auth', authRoutes);
 
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
