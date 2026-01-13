@@ -34,7 +34,7 @@ app.use('/api/upload', uploadRoutes);
 async function start() {
   try {
     await sequelize.authenticate();
-    await sequelize.sync();
+    await sequelize.sync({ alter: true });
     app.listen(PORT, () => console.log(`Server is running on http://localhost:${PORT}`));
   } catch (err) {
     console.error('Ошибка запуска:', err);
