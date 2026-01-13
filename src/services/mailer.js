@@ -10,12 +10,11 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-exports.sendMail = async ({ to, subject, text, html }) => {
+exports.sendMail = async ({ to, subject, text }) => {
   return transporter.sendMail({
     from: process.env.MAIL_FROM || process.env.SMTP_USER,
     to,
     subject,
     text,
-    html,
   });
 };

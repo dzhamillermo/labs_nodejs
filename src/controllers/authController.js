@@ -131,3 +131,8 @@ exports.resetPassword = async (req, res) => {
 
   res.json({ message: 'Пароль обновлён' });
 };
+
+exports.me = async (req, res) => {
+  res.json({ user: req.user });
+};
+
